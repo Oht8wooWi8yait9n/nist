@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T15:20:18.820378+00:00",
+  "generated_at": "2026-12-07T16:51:49.773330+00:00",
   "total_final_standards": 635,
-  "total_all_standards": 1386,
+  "total_all_standards": 1387,
   "documents": [
     {
       "series": "AI",
@@ -7125,6 +7125,17 @@
       "number": "8546",
       "title": "Cybersecurity Framework Version 2.0 Semiconductor Manufacturing Profile",
       "status": "Draft",
+      "date": "12/02/2026",
+      "detail_path": "/pubs/ir/8546/2pd",
+      "detail_url": "https://csrc.nist.gov/pubs/ir/8546/2pd",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8546.2pd.pdf",
+      "description": "This document defines a Cybersecurity Framework (CSF) 2.0 Community Profile that provides a voluntary, risk-based approach to managing cybersecurity activities for semiconductor manufacturing. Collaboratively developed to support the semiconductor manufacturing community, the Cybersecurity Framework Version 2.0 Semiconductor Manufacturing Profile (\u201cSemiconductor Manufacturing Profile\u201d or \u201cProfile\u201d) can be used as a common reference for applying the NIST CSF 2.0 within semiconductor manufacturing environments. The Profile is meant to supplement, not replace, existing cybersecurity standards, industry guidelines, and organizational practices."
+    },
+    {
+      "series": "IR",
+      "number": "8546",
+      "title": "Cybersecurity Framework Version 2.0 Semiconductor Manufacturing Profile",
+      "status": "Draft",
       "date": "2/27/2025",
       "detail_path": "/pubs/ir/8546/ipd",
       "detail_url": "https://csrc.nist.gov/pubs/ir/8546/ipd",
@@ -11987,7 +11998,7 @@
       "number": "800-188",
       "title": "De-Identifying Government Datasets: Techniques and Governance",
       "status": "Final",
-      "date": "9/14/2023",
+      "date": "9/15/2023",
       "detail_path": "/pubs/sp/800/188/final",
       "detail_url": "https://csrc.nist.gov/pubs/sp/800/188/final",
       "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf",
