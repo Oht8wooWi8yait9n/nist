@@ -52,7 +52,7 @@ When creating the connector in Onyx:
 
 ## 🔄 Automated Updates
 
-This repository is automatically updated every Monday at 05:00 UTC via GitHub Actions:
+This repository is automatically updated every Sunday at 00:00 UTC via GitHub Actions:
 - Crawls CSRC for newly published final standards, errata, and public drafts.
 - Resolves direct canonical PDF URLs on `nvlpubs.nist.gov`.
 - Validates XML structure and commits updates with `[skip ci]`.

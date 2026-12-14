@@ -2,8 +2,8 @@ name: Update NIST Standards Sitemaps
 
 on:
   schedule:
-    # Run every Monday at 05:00 UTC
-    - cron: '0 5 * * 1'
+    # Run every Sunday at 00:00 UTC (aligned with all other weekly sitemap workflows)
+    - cron: '0 0 * * 0'
   workflow_dispatch:
 
 permissions:
