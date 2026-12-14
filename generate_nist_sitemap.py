@@ -6,6 +6,7 @@ NISTIRs, CSWPs, and AI Standards from the NIST Computer Security Resource Center
 and generates Onyx-compatible flat XML sitemaps.
 """
 
+import argparse
 import os
 import sys
 import re
@@ -237,6 +238,14 @@ def generate_sitemap_xml(docs, output_path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Harvest NIST CSRC standards and generate Onyx XML sitemaps.")
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail non-zero if csrc.nist.gov is transiently unreachable instead of preserving existing sitemaps.",
+    )
+    args = parser.parse_args()
+
     start_time = time.time()
     print("=" * 65)
     print(" NIST Cybersecurity & Computing Standards Sitemap Generator")
@@ -244,6 +253,13 @@ def main():
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
     catalog_path = os.path.join(script_dir, "nist_catalog.json")
+    final_sitemap_path = os.path.join(script_dir, "nist_standards_final.xml")
+    all_sitemap_path = os.path.join(script_dir, "nist_standards_all.xml")
+    existing_sitemaps_ready = (
+        os.path.isfile(catalog_path)
+        and os.path.isfile(final_sitemap_path)
+        and os.path.isfile(all_sitemap_path)
+    )
 
     # Load previous catalog to protect against transient CSRC HTTP failures
     prev_catalog = {}
@@ -261,26 +277,44 @@ def main():
 
     # 1. Inspect first search page to determine total records
     print("Connecting to NIST CSRC publications database...")
-    page1_html = fetch_search_page(1, ipp=100)
+    try:
+        page1_html = fetch_search_page(1, ipp=100)
+    except RuntimeError as exc:
+        if existing_sitemaps_ready and not args.strict:
+            print(
+                f"[!] WARNING: {exc}. Preserving existing committed NIST sitemaps unchanged "
+                "(pass --strict to fail on upstream CSRC outage)."
+            )
+            return
+        raise
 
     m_tot = re.search(r'data-total-records=[\"\'](\d+)[\"\']', page1_html)
     total_records = int(m_tot.group(1)) if m_tot else 1500
     total_pages = (total_records + 99) // 100
     print(f"Discovered {total_records} standards across {total_pages} search pages.")
 
-    # 2. Fetch all search pages in parallel (fail fast if any page fails after retries)
+    # 2. Fetch all search pages in parallel (preserve existing sitemaps on transient CSRC outage)
     raw_by_url = {}
     for rec in parse_search_records(page1_html):
         raw_by_url[rec["detail_url"]] = rec
 
     if total_pages > 1:
         print(f"Fetching remaining {total_pages - 1} search catalog pages in parallel...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-            futures = {ex.submit(fetch_search_page, p, 100): p for p in range(2, total_pages + 1)}
-            for f in concurrent.futures.as_completed(futures):
-                p_html = f.result()
-                for rec in parse_search_records(p_html):
-                    raw_by_url[rec["detail_url"]] = rec
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+                futures = {ex.submit(fetch_search_page, p, 100): p for p in range(2, total_pages + 1)}
+                for f in concurrent.futures.as_completed(futures):
+                    p_html = f.result()
+                    for rec in parse_search_records(p_html):
+                        raw_by_url[rec["detail_url"]] = rec
+        except RuntimeError as exc:
+            if existing_sitemaps_ready and not args.strict:
+                print(
+                    f"[!] WARNING: {exc}. Preserving existing committed NIST sitemaps unchanged "
+                    "(pass --strict to fail on upstream CSRC outage)."
+                )
+                return
+            raise
 
     all_raw_records = list(raw_by_url.values())
     print(f"Total unique publication records indexed from CSRC: {len(all_raw_records)}")
@@ -332,11 +366,9 @@ def main():
         sys.exit(1)
 
     # 4. Generate Sitemaps & Outputs
-    final_sitemap_path = os.path.join(script_dir, "nist_standards_final.xml")
     generate_sitemap_xml(final_docs, final_sitemap_path)
     print(f"Generated: {final_sitemap_path} ({len(final_docs)} URLs)")
 
-    all_sitemap_path = os.path.join(script_dir, "nist_standards_all.xml")
     generate_sitemap_xml(all_docs, all_sitemap_path)
     print(f"Generated: {all_sitemap_path} ({len(all_docs)} URLs)")
 
