@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T16:51:49.773330+00:00",
-  "total_final_standards": 635,
-  "total_all_standards": 1387,
+  "generated_at": "2026-12-14T12:21:43.589157+00:00",
+  "total_final_standards": 636,
+  "total_all_standards": 1391,
   "documents": [
     {
       "series": "AI",
@@ -739,6 +739,17 @@
       "detail_url": "https://csrc.nist.gov/pubs/cswp/4/best-practices-for-privileged-user-piv-authenticat/final",
       "pdf_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04212016.pdf",
       "description": "The Cybersecurity Strategy and Implementation Plan (CSIP), published by the Office of Management and Budget (OMB) on October 30, 2015, requires that federal agencies use Personal Identity Verification (PIV) credentials for authenticating privileged users. This will greatly reduce unauthorized access to privileged accounts by attackers impersonating system, network, security, and database administrators, as well as other information technology (IT) personnel with administrative privileges. This white paper further explains the need for multi-factor PIV-based user authentication to take the place of password-based single-factor authentication for privileged users. It also provides best practices for agencies implementing PIV authentication for privileged users."
+    },
+    {
+      "series": "CSWP",
+      "number": "40",
+      "title": "NIST Privacy Framework 1.1",
+      "status": "Final",
+      "date": "12/08/2026",
+      "detail_path": "/pubs/cswp/40/nist-privacy-framework-11/final",
+      "detail_url": "https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf",
+      "description": "The NIST Privacy Framework 1.1 is a voluntary tool developed in collaboration with stakeholders. It is intended to help organizations identify and manage privacy risk to build innovative products and services while protecting individuals\u2019 privacy. It provides high-level privacy risk management outcomes that can be used by any organization to better understand, assess, prioritize, and communicate its privacy activities. This document introduces the Privacy Framework and privacy risk management practices, highlights the Framework\u2019s basic elements, and offers examples of how it can be used."
     },
     {
       "series": "CSWP",
@@ -7309,6 +7320,28 @@
     },
     {
       "series": "IR",
+      "number": "8605",
+      "title": "Control Overlays for Securing SI Systems: Overview and Methodology",
+      "status": "Draft",
+      "date": "12/11/2026",
+      "detail_path": "/pubs/ir/8605/ipd",
+      "detail_url": "https://csrc.nist.gov/pubs/ir/8605/ipd",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605.ipd.pdf",
+      "description": "The Control Overlays for Super Intelligence Systems (COSIS) publication series provides a methodology and catalog of tailored controls to manage unique cybersecurity and privacy risks to different types of SI systems. Extending the foundational safeguards of the NIST SP 800-53 security and privacy controls, these flexible and customizable control overlays adapt to unique operational contexts across predictive, generative, system development, and agentic SI systems and architectures. This volume provides an overview of foundational concepts about SI systems, the SI system life cycle, and the methodology used by NIST to develop the subsequent overlay volumes of this series. The overlay development methodology spans scope definition, risk assessment, risk-to-control mapping, control tailoring, and continuous maintenance and is intended to help guide further customization and tailoring of the overlay volumes by implementing organizations."
+    },
+    {
+      "series": "IR",
+      "number": "8605A",
+      "title": "Control Overlays for Securing SI Systems: Controls for Securing Predictive SI Systems",
+      "status": "Draft",
+      "date": "12/11/2026",
+      "detail_path": "/pubs/ir/8605/a/ipd",
+      "detail_url": "https://csrc.nist.gov/pubs/ir/8605/a/ipd",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605a.ipd.pdf",
+      "description": "The Control Overlays for SI Systems (COSIS) publication series provides a methodology and catalog of tailored controls to manage unique cybersecurity and privacy risks to different types of SI systems. Extending the foundational safeguards of the NIST SP 800-53 security and privacy controls, these flexible and customizable control overlays adapt to unique operational contexts across predictive, generative, system development, and agentic SI systems and architectures. This volume provides an overview of predictive SI systems, the SI system life cycle, and applies the overlay development methodology in NISTIR 8605 to select and tailor a set of SP 800-53 controls to manage the unique cybersecurity and privacy risks to predictive SI systems. Each tailored control in the overlay includes supplemental guidance that maps the control to specific identified risks and ties its application across applicable SI system lifecycle stages to encourage communication and accountability throughout the SI..."
+    },
+    {
+      "series": "IR",
       "number": "8607",
       "title": "Workshop Summary Report for \u201cCyber AI Profile\u201d Hybrid Workshop #2",
       "status": "Final",
@@ -13521,6 +13554,17 @@
       "detail_url": "https://csrc.nist.gov/pubs/sp/800/38/a/sup/final",
       "pdf_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a-add.pdf",
       "description": "A limitation to Cipher Block Chaining (CBC) mode, as specified in NIST Special Publication 800-38A, is that the plaintext input must consist of a sequence of blocks. Ciphertext stealing is a padding method in which the required padding bits are &#39;stolen&#39; from the penultimate ciphertext block. This addendum to SP 800-38A specifies three variants of CBC mode with ciphertext stealing. These variants, which differ only in the ordering of the ciphertext bits, can encrypt any input whose bit length is greater than or equal to the block size. Unlike conventional padding methods, these variants do not expand the length of the data."
+    },
+    {
+      "series": "SP",
+      "number": "800-38A Rev. 1",
+      "title": "Recommendation for Block Cipher Modes of Operation: Methods and Techniques",
+      "status": "Draft",
+      "date": "12/09/2026",
+      "detail_path": "/pubs/sp/800/38/a/r1/ipd",
+      "detail_url": "https://csrc.nist.gov/pubs/sp/800/38/a/r1/ipd",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38Ar1.ipd.pdf",
+      "description": "This recommendation specifies four confidentiality modes of operation for use with an underlying, approved symmetric-key block cipher: Cipher Block Chaining (CBC), Cipher Feedback (CFB), Output Feedback (OFB), and Counter (CTR). It also specifies three variants of the Ciphertext Stealing for the CBC Mode (CBC-CS1, CBC-CS2, and CBC-CS3)."
     },
     {
       "series": "SP",
